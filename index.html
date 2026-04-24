@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas de Amor para mi Novia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:italic,wght@0,400;0,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #db2777;
+            --soft-pink: #fdf2f8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .font-romance {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .letter-card {
+            aspect-ratio: 3 / 4;
+            transition: all 0.5s ease;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-top: 12px solid #fbcfe8;
+            border-bottom: 12px solid #fbcfe8;
+            position: relative;
+            background-image: radial-gradient(#f9a8d4 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-color: #fffafb;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .letter-card {
+                box-shadow: none;
+                border: 1px solid #eee;
+                width: 100%;
+                margin: 0;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+        }
+
+        .heart-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20rem;
+            color: rgba(219, 39, 119, 0.03);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .page-content {
+            z-index: 10;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegación -->
+    <nav class="bg-white border-b border-pink-100 sticky top-0 z-50 no-print">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-pink-600 font-bold text-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-pink-500"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>Para Ti</span>
+            </div>
+            <div class="flex gap-2">
+                <button id="btn-gallery" onclick="switchView('gallery')" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-full transition text-sm font-medium">
+                    Explorar 10 Cartas
+                </button>
+                <button id="btn-editor" onclick="switchView('editor')" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-full transition text-sm font-medium hover:bg-pink-50 text-pink-600">
+                    Escribir Propia
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        
+        <!-- VISTA GALERIA -->
+        <div id="view-gallery" class="flex flex-col items-center">
+            <div class="mb-6 text-pink-500 font-semibold bg-pink-50 px-6 py-2 rounded-full border border-pink-100 shadow-sm no-print">
+                Página <span id="current-page-num">1</span> de 10
+            </div>
+
+            <!-- El sobre / Carta -->
+            <div id="printable-card" class="letter-card w-full max-w-lg p-10 md:p-16 flex flex-col justify-center text-center">
+                <div class="heart-bg">❤</div>
+                <div class="page-content space-y-8">
+                    <h2 id="card-title" class="text-4xl font-romance text-pink-800">Título de la Carta</h2>
+                    <div class="w-20 h-0.5 bg-pink-200 mx-auto"></div>
+                    <p id="card-body" class="text-2xl leading-relaxed text-slate-700 font-serif-elegant italic">
+                        Cargando mensaje de amor...
+                    </p>
+                    <div class="pt-8">
+                        <span class="text-pink-400 text-3xl animate-pulse">❤</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="flex flex-wrap justify-center gap-4 mt-10 no-print">
+                <button onclick="changePage(-1)" class="p-4 bg-white rounded-full border border-pink-100 hover:bg-pink-50 text-pink-600 shadow-lg active:scale-95 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                
+                <button onclick="window.print()" class="flex items-center gap-2 bg-pink-600 hover:bg-pink-700 text-white px-10 py-4 rounded-full font-bold shadow-xl active:scale-95 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                    Imprimir o Guardar PDF
+                </button>
+
+                <button onclick="changePage(1)" class="p-4 bg-white rounded-full border border-pink-100 hover:bg-pink-50 text-pink-600 shadow-lg active:scale-95 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- VISTA EDITOR -->
+        <div id="view-editor" class="hidden grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    Crea tu propio mensaje
+                </h3>
+                <label class="block text-sm font-medium text-slate-500 mb-2 uppercase tracking-wide">Título</label>
+                <input type="text" id="edit-title" oninput="updatePreview()" placeholder="Ej: Mi Razón de Ser" class="w-full mb-6 p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-pink-500 outline-none">
+                
+                <label class="block text-sm font-medium text-slate-500 mb-2 uppercase tracking-wide">Mensaje</label>
+                <textarea id="edit-body" oninput="updatePreview()" placeholder="Escribe aquí desde el corazón..." class="w-full h-64 p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-pink-500 outline-none resize-none leading-relaxed"></textarea>
+                
+                <div class="mt-8">
+                    <button onclick="window.print()" class="w-full flex items-center justify-center gap-2 bg-pink-600 hover:bg-pink-700 text-white py-4 rounded-full font-bold shadow-lg transition">
+                        Imprimir esta Carta
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <p class="text-xs font-bold text-slate-400 mb-4 uppercase tracking-widest">Vista Previa en Tiempo Real</p>
+                <div id="preview-card" class="letter-card w-full p-10 flex flex-col justify-center text-center">
+                    <div class="heart-bg">❤</div>
+                    <div class="page-content space-y-4">
+                        <h2 id="preview-title-display" class="text-3xl font-romance text-pink-800">Tu Título</h2>
+                        <p id="preview-body-display" class="text-xl leading-relaxed text-slate-600 font-serif-elegant italic">Tu mensaje aparecerá aquí...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const letters = [
+            { title: "Mi Primer Pensamiento", body: "Cada mañana, antes de abrir los ojos, ya estás en mi mente. Eres el motor que impulsa mis días y la paz que calma mis noches." },
+            { title: "Tus Ojos", body: "Podría perderme en tu mirada una eternidad y seguiría descubriendo universos nuevos. Tienes la luz que ilumina mi oscuridad." },
+            { title: "Incondicional", body: "Gracias por estar en las buenas, pero sobre todo por sostener mi mano en las malas. No hay reto que me asuste si tú estás conmigo." },
+            { title: "Pequeños Detalles", body: "Amo cómo arrugas la nariz al reír y cómo me cuidas sin darte cuenta. Son esos detalles los que me enamoran cada día más." },
+            { title: "Mi Lugar Seguro", body: "El mundo puede ser un caos, pero tus abrazos son el único lugar donde me siento realmente a salvo. Eres mi hogar." },
+            { title: "El Destino", body: "No sé si creo en la suerte, pero sé que conocerte fue lo mejor que me pudo pasar. Somos el mejor equipo que existe." },
+            { title: "Nuestra Historia", body: "Cada capítulo que escribimos juntos es mi favorito. Estoy ansioso por ver todas las aventuras que nos quedan por vivir." },
+            { title: "Simplemente Tú", body: "No cambiaría ni un solo átomo de tu ser. Eres perfecta en todas tus formas, en tus risas y en tus silencios." },
+            { title: "Un Deseo", body: "Si me concedieran un deseo, pediría que el tiempo se detuviera cada vez que me besas. Te amo más de lo que imaginas." },
+            { title: "Promesa", body: "Te prometo amor, respeto y risas infinitas. Gracias por elegirme para caminar a tu lado. Por siempre tuyo." }
+        ];
+
+        let currentPage = 0;
+
+        function updateCard() {
+            document.getElementById('card-title').innerText = letters[currentPage].title;
+            document.getElementById('card-body').innerText = letters[currentPage].body;
+            document.getElementById('current-page-num').innerText = currentPage + 1;
+        }
+
+        function changePage(dir) {
+            currentPage = (currentPage + dir + letters.length) % letters.length;
+            updateCard();
+        }
+
+        function switchView(view) {
+            const gallery = document.getElementById('view-gallery');
+            const editor = document.getElementById('view-editor');
+            const btnG = document.getElementById('btn-gallery');
+            const btnE = document.getElementById('btn-editor');
+
+            if (view === 'gallery') {
+                gallery.classList.remove('hidden');
+                editor.classList.add('hidden');
+                btnG.classList.add('active');
+                btnE.classList.remove('active', 'bg-pink-600', 'text-white');
+                btnE.classList.add('hover:bg-pink-50', 'text-pink-600');
+            } else {
+                gallery.classList.add('hidden');
+                editor.classList.remove('hidden');
+                btnE.classList.add('active');
+                btnG.classList.remove('active');
+                btnG.classList.add('hover:bg-pink-50', 'text-pink-600');
+            }
+        }
+
+        function updatePreview() {
+            const title = document.getElementById('edit-title').value;
+            const body = document.getElementById('edit-body').value;
+            
+            document.getElementById('preview-title-display').innerText = title || "Tu Título";
+            document.getElementById('preview-body-display').innerText = body || "Tu mensaje aparecerá aquí...";
+            
+            // Para la impresión, si estamos en editor, usamos la vista previa como área principal
+            const printable = document.getElementById('printable-card');
+            if (!document.getElementById('view-editor').classList.contains('hidden')) {
+                document.getElementById('card-title').innerText = title || "Para mi Amor";
+                document.getElementById('card-body').innerText = body || "Te amo.";
+            }
+        }
+
+        // Inicializar
+        updateCard();
+    </script>
+</body>
+</html>
+
+```
